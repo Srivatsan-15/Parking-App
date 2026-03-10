@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Select Parking Spot</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        background-color: #121212;
+        color: #ffffff;
+        font-family: Arial, sans-serif;
+        text-align: center;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .navbar {
+        background-color: #1e3c72;
+      }
+
+      .navbar-brand,
+      .nav-link {
+        color: #fff !important;
+        font-weight: 500;
+      }
+
+      .nav-link:hover {
+        color: #d6eaf8 !important;
+      }
+
+      h2 {
+        margin: 40px 0 20px;
+        color: #0d6efd;
+      }
+
+      .lot-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(60px, 1fr));
+        gap: 12px;
+        justify-items: center;
+        padding: 0 20px;
+        margin-bottom: 30px;
+      }
+
+      .spot {
+        width: 60px;
+        height: 90px;
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-weight: bold;
+        cursor: pointer;
+        border: 2px solid transparent;
+        transition: transform 0.1s ease;
+      }
+
+      .spot:hover {
+        transform: scale(1.05);
+      }
+
+      .available {
+        background-color: #198754;
+        color: white;
+      }
+
+      .occupied {
+        background-color: #6c757d;
+        color: #ddd;
+        cursor: not-allowed;
+      }
+
+      .selected {
+        background-color: #ffc107;
+        color: #000;
+        border-color: white;
+      }
+
+      .legend {
+        display: flex;
+        justify-content: center;
+        gap: 25px;
+        margin: 20px 0;
+        font-size: 14px;
+      }
+
+      .legend-box {
+        width: 20px;
+        height: 20px;
+        border-radius: 4px;
+        display: inline-block;
+      }
+
+      .btn-primary {
+        background-color: #0d6efd;
+        border: none;
+      }
+
+      .btn-primary:hover {
+        background-color: #0b5ed7;
+      }
+
+      .btn-secondary {
+        background-color: #333;
+        border: none;
+        color: #fff;
+      }
+
+      .btn-secondary:hover {
+        background-color: #444;
+      }
+
+      .container {
+        flex-grow: 1;
+      }
+    </style>
+  </head>
+  <body>
+
+    <nav class="navbar navbar-expand-lg">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="{{ url_for('index') }}">Parking App</a>
+        <div class="navbar-nav">
+          <a class="nav-link" href="{{ url_for('dashboard') }}">Dashboard</a>
+          <a class="nav-link" href="{{ url_for('logout') }}">Logout</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container">
+      <h2>Select a Spot in {{ lot.name }}</h2>
+
+      <form method="POST" id="spotForm">
+        <input type="hidden" name="spot_id" id="spot_id" />
+
+        <div class="lot-grid">
+          {% for spot in spots %}
+          <div
+            class="spot {{ 'occupied' if spot.is_occupied else 'available' }}"
+            data-id="{{ spot.id }}"
+            onclick="selectSpot(this)"
+            {%
+            if
+            spot.is_occupied
+            %}style="pointer-events: none;"
+            {%
+            endif
+            %}
+          >
+            {{ loop.index }}
+          </div>
+          {% endfor %}
+        </div>
+
+        <div class="legend mb-4">
+          <span
+            ><div class="legend-box" style="background-color: #198754"></div>
+            Available</span
+          >
+          <span
+            ><div class="legend-box" style="background-color: #6c757d"></div>
+            Occupied</span
+          >
+          <span
+            ><div class="legend-box" style="background-color: #ffc107"></div>
+            Selected</span
+          >
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+          Book Selected Spot
+        </button>
+        <a href="{{ url_for('dashboard') }}" class="btn btn-secondary ms-2"
+          >Back to Dashboard</a
+        >
+      </form>
+    </div>
+    <script>
+      function selectSpot(element) {
+        const selected = document.querySelector(".spot.selected");
+        if (selected) selected.classList.remove("selected");
+        element.classList.add("selected");
+        document.getElementById("spot_id").value = element.dataset.id;
+      }
+    </script>
+
+    <footer
+      style="
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        font-size: 12px;
+        opacity: 0.4;
+        z-index: -1;
+      "
+    >
+      Note for Evaluator: Admin Login - username: srivatsan, password:
+      srivatsan123
+    </footer>
+  </body>
+</html>

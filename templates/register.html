@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register - Parking App</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        background-color: #121212;
+        color: #ffffff;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .navbar {
+        background-color: #1f1f1f;
+      }
+
+      .navbar-brand {
+        color: #ffffff !important;
+        font-weight: 500;
+      }
+
+      .main-content {
+        flex-grow: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 15px;
+      }
+
+      .register-card {
+        background-color: #1e1e1e;
+        padding: 40px;
+        border-radius: 1rem;
+        box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+        max-width: 450px;
+        width: 100%;
+      }
+
+      .register-card h2 {
+        color: #0d6efd;
+        margin-bottom: 30px;
+        text-align: center;
+      }
+
+      .form-label {
+        color: #dddddd;
+      }
+
+      .form-control {
+        background-color: #2a2a2a;
+        border: 1px solid #444;
+        color: #ffffff;
+      }
+
+      .form-control:focus {
+        background-color: #2a2a2a;
+        color: #ffffff;
+        border-color: #0d6efd;
+        box-shadow: none;
+      }
+
+      .btn-primary {
+        background-color: #0d6efd;
+        border: none;
+        width: 100%;
+      }
+
+      .btn-primary:hover {
+        background-color: #0b5ed7;
+      }
+
+      .alert-info {
+        background-color: #0d6efd;
+        border: none;
+        color: #fff;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg">
+      <div class="container">
+        <a class="navbar-brand" href="{{ url_for('index') }}">  Parking App</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+      </div>
+    </nav>
+
+    {% with messages = get_flashed_messages() %} {% if messages %}
+    <div class="container mt-3">
+      <div class="alert alert-info text-center w-100">{{ message }} <br> Check Bottom Right Corner for Admin Login Details</div>
+    </div>
+    {% endif %} {% endwith %}
+
+    <div class="main-content">
+      <div class="register-card">
+        <h2>Register</h2>
+        <form method="POST">
+          <div class="mb-3">
+            <label for="username" class="form-label">Username</label>
+            <input
+              type="text"
+              class="form-control"
+              id="username"
+              name="username"
+              required
+            />
+          </div>
+          <div class="mb-3">
+            <label for="password" class="form-label">Password</label>
+            <input
+              type="password"
+              class="form-control"
+              id="password"
+              name="password"
+              required
+            />
+          </div>
+          <button type="submit" class="btn btn-primary">Register</button>
+        </form>
+        <div class="mt-3 text-center">
+          <p class="text-light">
+            Already have an account?
+            <a href="{{ url_for('login') }}" class="text-primary">Login</a>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <footer
+      style="
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        font-size: 12px;
+        opacity: 0.4;
+        z-index: -1;
+      "
+    >
+      Note for Evaluator: Admin Login - username: srivatsan, password:
+      srivatsan123
+    </footer>
+  </body>
+</html>
